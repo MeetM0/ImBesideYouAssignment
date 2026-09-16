@@ -64,3 +64,96 @@ Confirmed final segments.jsonl covers all 15 Dataset B sessions.
 Used Claude for: Manual threshold tuning was moving the wrong direction
 before wasting more time on it by hand.
 
+
+## Day 3
+
+Built Step 2: process mining analysis and automation candidate ranking.
+
+scripts/08_build_process_log.py converts segments.jsonl into an analyzable
+table - duration per segment, which apps got touched during it (proxy for
+"how consistently is this handled"), and operator (machine_id). Also builds
+a session-level trace log and runs it through pm4py to get a directly-
+follows graph of which processes tend to happen back to back in one working
+session (docs/session_dfg.png).
+
+The DFG visually confirmed something useful: the one Dataset B session
+without browser extension data (segmented via the window-title fallback
+from Day 2) shows up as a completely separate, messy cluster of generic
+"window_..." labeled nodes, visually distinct from the clean, meaningful
+process names in the rest of the graph - a good visual demonstration of why
+the fallback path is lower-confidence than the primary route-based approach.
+
+scripts/09_rank_automation_candidates.py aggregates by process label:
+frequency, total time cost, how many people do it, and a "consistency"
+score based on how many different app-combinations show up for the same
+label (fewer = more consistent = safer to automate).
+
+First pass used a difficulty placeholder of 3 for everything. Went back and
+set real difficulty scores per process based on actually inspecting the
+apps_touched patterns - almost everything is dominated by Edge alone or
+Edge+Word, good news for feasibility (mostly plain browser automation, no
+deep legacy system integration needed anywhere in the top candidates).
+
+Caught a methodology bug before finalizing: the priority score formula was
+multiplying by frequency on top of total_time_sec, which already contains
+frequency (total_time = frequency x avg_time) - effectively squaring
+frequency's weight. Checked whether this actually changed the answer by
+computing both versions side by side: the #1 candidate (経費精算・給与変更)
+stayed #1 either way, only minor reordering further down the list. Fixed
+the formula to the cleaner, non-double-counted version for the final report
+number, and can now say the top recommendation is robust to that
+methodological choice rather than an artifact of it.
+
+Final Step 2 result: 経費精算・給与変更 (expense/payroll changes) is the
+top automation candidate - highest frequency (142), highest total time
+cost (~1603s), strong consistency (91% and mostly single-system browser
+automation). 請求書承認・経費精算 was
+considered and explicitly deprioritized despite decent volume, due to poor
+consistency (72%) and the most fragmented handling pattern of any process.
+
+Continued into Step 3 planning the same day. Checked whether the actual
+mock portal (localhost web apps the workers used) is still reachable -
+confirmed via curl that ports 5122/5123/5124/5132/5133 are all unreachable,
+meaning the real target system only existed temporarily during the original
+recording and no longer exists. Decided to build and test the automation
+against a faithful reconstruction instead, and to be explicit about that
+constraint in the report rather than pretending otherwise.
+
+Built scripts/11 (screenshot isolation) to pull one representative
+screenshot per process label into a browsable folder - confirmed visually
+that 30 of 33 labels have a real, matching screenshot (the 3 missing ones
+are all from the known low-quality fallback session and not relevent)
+
+Got eyes on the actual target page for the #1 candidate
+(経費精算・給与変更): it's the payroll-items route on the HR system,
+showing a table of pending items (employee ID, name, change type, amount)
+each with a status badge - 未処理 (not yet processed) or 登録済み
+(registered/done). The automation task is concretely: find every 未処理 row
+and perform whatever action flips it to 登録済み.
+
+Noticed several other top-ranked processes (在庫管理, 勤怠・休暇申請,
+発注管理, IT申請) share this exact same "list of pending items with a
+status flag" pattern - same underlying frontend template, different data.
+Decided to build one reusable automation engine (navigate to route -> find
+pending rows -> process each -> confirm) with a small per-process config,
+rather than one narrow script - covers all 5 similar processes for not much
+more work than building one. Explicitly deferring 契約管理 (heavy,
+consistent Word document editing - a different kind of automation problem)
+and 請求書承認・経費精算 (already flagged in Step 2 as too inconsistent to
+safely automate).
+ 
+And thinking about different approch for the 38% of cases involving Word/Notepad!
+
+Next: trace the exact click sequence on the payroll-items page (which
+button, what order) before writing the engine's core loop, since we don't
+want to guess the interaction pattern.
+
+Also switched script naming going forward to descriptive names instead of
+numbered prefixes.
+
+## Still pending
+- Step 3: trace exact click workflow, build generalized automation engine,
+  extend to 5 processes
+- Written activity-abstraction spec
+
+
