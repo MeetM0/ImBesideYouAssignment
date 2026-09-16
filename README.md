@@ -5,8 +5,10 @@ identify automation candidates, and build a working prototype.
 
 ## Author
 Meet Moondra
-IIT Guwahati - School of Interdisciplinary Studies and Sustainability
-M.Tech, Robotics and AI Engineering
+
+IIT Guwahati - School of Interdisciplinary Studies and Sustainability,
+
+M.Tech Robotics and AI Engineering
 meet.moondra@iitg.ac.in
 
 ## Setup
