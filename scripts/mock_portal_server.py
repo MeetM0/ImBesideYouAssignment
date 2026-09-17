@@ -105,6 +105,12 @@ PAGE_TEMPLATE = """
       for (const item of items) {{
         const row = document.createElement("tr");
         row.dataset.itemId = item.id;
+        let actionHtml = "";
+        if (item.status === "未処理") {{
+          actionHtml = '<textarea class="input" id="pi-note-' + item.id + '" placeholder="処理内容・確認コメントを入力してください…"></textarea>' +
+                       '<button class="btn success process-btn" id="btn-pi-ok-' + item.id + '" data-item-id="' + item.id + '">処理する</button>';
+        }}
+
         row.innerHTML = `
           <td>${{item.id}}</td>
           <td>${{item.employee_id}}</td>
@@ -113,7 +119,7 @@ PAGE_TEMPLATE = """
           <td>${{item.amount}}</td>
           <td class="flag">${{item.flag}}</td>
           <td class="status">${{item.status}}</td>
-          <td>${{item.status === "未処理" ? `<button class="process-btn" data-item-id="${{item.id}}">処理する</button>` : ""}}</td>
+          <td>${{actionHtml}}</td>
         `;
         body.appendChild(row);
       }}

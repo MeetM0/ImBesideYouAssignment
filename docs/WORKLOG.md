@@ -94,6 +94,8 @@ Built Step 2: process mining analysis and automation candidate ranking.
 * Built one config-based Playwright automation for all 5 processes. Each process only needs its label and note template in the config.
 * Found and fixed a bug where `run_summary.csv` was being overwritten on every run. Changed it to append mode with a header check.
 * Completed a full run across all 5 processes. Re-running it found no new items, confirming idempotent behavior.
+* Verified the real payroll workflow: row → note → comment → confirm.
+* Updated the mock portal and automation engine to match the verified flow.
 
 ## Still pending
 

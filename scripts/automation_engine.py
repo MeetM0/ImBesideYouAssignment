@@ -86,11 +86,17 @@ def run_process(page, route, config, log_dir):
             "amount": cells[4].inner_text(),
             "flag": cells[5].inner_text(),
         }
+        # matches the real recorded workflow exactly: fill the note field
+        # before confirming, not just click-and-done
+        note = config["note_template"].format(**row_data)
+        note_field = page.query_selector(f"#pi-note-{item_id}")
+        if note_field:
+            note_field.fill(note)
+            page.wait_for_timeout(150)
 
         button.click()
         page.wait_for_timeout(200)  # let the page re-render
 
-        note = config["note_template"].format(**row_data)
         log_path = Path(log_dir) / f"{route}_notes.txt"
         write_note(log_path, note)
         flag_marker = " [NEEDS REVIEW]" if row_data["flag"] == "調整" else ""
