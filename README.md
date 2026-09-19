@@ -36,3 +36,4 @@ Output goes to docs/automation_logs/.
 - docs/analysis/ - Step 2 outputs
 - docs/automation_logs/ - automation run logs and summary
 - docs/WORKLOG.md - daily progress log
+- Report_ImbesideYou_MeetMoondra.pdf - final report
