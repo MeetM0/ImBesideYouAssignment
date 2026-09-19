@@ -4,9 +4,9 @@ Recover business processes from raw desktop operation logs,
 identify automation candidates, and build a working prototype.
 
 ## Author
-Meet Moondra
-IIT Guwahati - School of Interdisciplinary Studies and Sustainability
-M.Tech Robotics and AI Engineering
+Meet Moondra,
+IIT Guwahati - School of Interdisciplinary Studies and Sustainability,
+M.Tech Robotics and AI Engineering,
 meet.moondra@iitg.ac.in
 
 ## Setup
@@ -36,4 +36,7 @@ Output goes to docs/automation_logs/.
 - docs/analysis/ - Step 2 outputs
 - docs/automation_logs/ - automation run logs and summary
 - docs/WORKLOG.md - daily progress log
+<<<<<<< HEAD
 - Report_ImbesideYou_MeetMoondra.pdf - final report
+=======
+>>>>>>> 66f300e237fcc420f7a5c8aa2e2b7af4e98f492d

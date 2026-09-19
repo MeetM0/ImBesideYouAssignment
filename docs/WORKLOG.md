@@ -1,6 +1,6 @@
 # Work Log
 
-## Day 1 (extended exploration)
+## Day 0-1 (extended exploration)
 
 Set up environment/repo and extracted the full dataset (**63 Dataset A, 15 Dataset B**). Ran full-corpus exploration and confirmed **88.9% of sessions have L3 data**.
 
@@ -105,12 +105,14 @@ Built Step 2: process mining analysis and automation candidate ranking.
 * Restructuring the repository
 * Final report covering Step 2 findings, Step 3, time allocation, and risks
 
-## Day 5–7 (18/09/26 – 19/09/26)
+## Day 5 (18/09/26)
 
 * Finalization & Validation
 * Hardened the automation engine with Edge → Chrome → Playwright Chromium browser fallback and clean failure handling.
 * Added an Excel summary report with Summary, Needs Review, and All Processed sheets.
 * Measured the environment size at ~650 MB and documented the dependency footprint.
+
+## Day 6(19/09/26)
 * Restructured the repository by purpose: pipeline, checks, automation, analysis, and logs.
 * Revalidated all report numbers: 870 segments, 9,656s total time, and 462 segments / 4,826s for the five target processes.
 * Confirmed all 15 Dataset B sessions are covered and no dataset/venv files were committed.
