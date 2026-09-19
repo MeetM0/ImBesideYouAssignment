@@ -4,9 +4,9 @@ Recover business processes from raw desktop operation logs,
 identify automation candidates, and build a working prototype.
 
 ## Author
-Meet Moondra
-IIT Guwahati - School of Interdisciplinary Studies and Sustainability
-M.Tech Robotics and AI Engineering
+Meet Moondra,
+IIT Guwahati - School of Interdisciplinary Studies and Sustainability,
+M.Tech Robotics and AI Engineering,
 meet.moondra@iitg.ac.in
 
 ## Setup
