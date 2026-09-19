@@ -5,7 +5,7 @@ folder, named after the label. Gives a quick visual "what does this process
 even look like" browse instead of digging through raw session folders.
 
 Usage:
-    python3 scripts/11_isolate_task_screenshots.py --data-root task-mining-data/AI_Engineer/dataset_b --segments segments.jsonl
+    python3 scripts/pipeline/11_isolate_task_screenshots.py --data-root task-mining-data/AI_Engineer/dataset_b --segments segments.jsonl
 """
 
 import argparse
@@ -81,7 +81,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-root", required=True)
     parser.add_argument("--segments", required=True)
-    parser.add_argument("--out", default="docs/process_screenshots")
+    parser.add_argument("--out", default="docs/analysis/process_screenshots")
     args = parser.parse_args()
 
     data_root = Path(args.data_root)

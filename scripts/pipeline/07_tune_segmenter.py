@@ -9,7 +9,7 @@ under each config -- keeps this fast even though we're testing several
 configs.
 
 Usage:
-    python3 scripts/07_tune_segmenter.py --data-root task-mining-data/AI_Engineer/dataset_a
+    python3 scripts/pipeline/07_tune_segmenter.py --data-root task-mining-data/AI_Engineer/dataset_a
 """
 
 import argparse

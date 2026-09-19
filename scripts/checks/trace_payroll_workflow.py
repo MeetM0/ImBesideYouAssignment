@@ -6,7 +6,7 @@ session -- clicks, form inputs, dialogs, OCR snapshots -- so we can read
 what a person actually did to process one item, instead of assuming.
 
 Usage:
-    python3 scripts/trace_payroll_workflow.py --data-root task-mining-data/AI_Engineer/dataset_b
+    python3 scripts/checks/trace_payroll_workflow.py --data-root task-mining-data/AI_Engineer/dataset_b
 """
 
 import argparse

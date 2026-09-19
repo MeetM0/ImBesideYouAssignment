@@ -9,7 +9,7 @@ distinct sessions (not just distinct events, since one page dwell can produce ma
 events with identical OCR text and would otherwise dominate the count).
 
 Usage:
-    python3 scripts/02_validate_port_route.py --data-root task-mining-data/AI_Engineer/dataset_a
+    python3 scripts/pipeline/02_validate_port_route.py --data-root task-mining-data/AI_Engineer/dataset_a
 """
 
 import argparse

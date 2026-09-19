@@ -14,7 +14,7 @@ follows graph -- mostly useful as a report visual showing which processes
 tend to happen back to back in a single working session.
 
 Usage:
-    python3 scripts/08_build_process_log.py --data-root task-mining-data/AI_Engineer/dataset_b --segments segments.jsonl
+    python3 scripts/pipeline/08_build_process_log.py --data-root task-mining-data/AI_Engineer/dataset_b --segments segments.jsonl
 """
 
 import argparse
@@ -93,8 +93,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-root", required=True)
     parser.add_argument("--segments", required=True)
-    parser.add_argument("--out-table", default="docs/process_table.csv")
-    parser.add_argument("--out-dfg", default="docs/session_dfg.png")
+    parser.add_argument("--out-table", default="docs/analysis/process_table.csv")
+    parser.add_argument("--out-dfg", default="docs/analysis/session_dfg.png")
     args = parser.parse_args()
 
     data_root = Path(args.data_root)

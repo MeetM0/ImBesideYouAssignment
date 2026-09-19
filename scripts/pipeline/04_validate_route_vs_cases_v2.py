@@ -7,7 +7,7 @@ values from current_process context directly -- no interval reconstruction,
 no assumptions about when a process "ends".
 
 Usage:
-    python3 scripts/04_validate_route_vs_cases_v2.py --data-root task-mining-data/AI_Engineer/dataset_a
+    python3 scripts/pipeline/04_validate_route_vs_cases_v2.py --data-root task-mining-data/AI_Engineer/dataset_a
 """
 
 import argparse

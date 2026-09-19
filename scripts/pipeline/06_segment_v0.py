@@ -19,10 +19,10 @@ data) get skipped here -- that's the ~11% of sessions that need a separate
 fallback approach, not handled by this script.
 
 Run + score against ground truth:
-    python3 scripts/06_segment_v0.py --data-root task-mining-data/AI_Engineer/dataset_a --score
+    python3 scripts/pipeline/06_segment_v0.py --data-root task-mining-data/AI_Engineer/dataset_a --score
 
 Run only, write output (for Dataset B, no ground truth to score against):
-    python3 scripts/06_segment_v0.py --data-root task-mining-data/AI_Engineer/dataset_b --out segments.jsonl
+    python3 scripts/pipeline/06_segment_v0.py --data-root task-mining-data/AI_Engineer/dataset_b --out segments.jsonl
 """
 
 import argparse

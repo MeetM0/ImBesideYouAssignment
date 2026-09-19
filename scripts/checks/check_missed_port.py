@@ -6,7 +6,7 @@ in segments.jsonl end up covering it (even as a raw placeholder) or did it
 just fall through the cracks entirely.
 
 Usage:
-    python3 scripts/check_missed_port.py --data-root task-mining-data/AI_Engineer/dataset_b --segments segments.jsonl --port 5134
+    python3 scripts/checks/check_missed_port.py --data-root task-mining-data/AI_Engineer/dataset_b --segments segments.jsonl --port 5134
 """
 
 import argparse

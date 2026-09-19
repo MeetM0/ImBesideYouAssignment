@@ -7,7 +7,7 @@ fixed sentence -- like the one memo we already saw) or genuinely free-form
 writing that would need something smarter than string formatting.
 
 Usage:
-    python3 scripts/check_notepad_word_pattern.py --data-root task-mining-data/AI_Engineer/dataset_b --table docs/process_table.csv
+    python3 scripts/checks/check_notepad_word_pattern.py --data-root task-mining-data/AI_Engineer/dataset_b --table docs/analysis/process_table.csv
 """
 
 import argparse

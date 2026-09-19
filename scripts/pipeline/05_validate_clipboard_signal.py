@@ -8,7 +8,7 @@ a real clipboard_change event within a few seconds of it? This tells us whether
 clipboard activity is a reliable proxy signal for "a new case just started."
 
 Usage:
-    python3 scripts/05_validate_clipboard_signal.py --data-root task-mining-data/AI_Engineer/dataset_a
+    python3 scripts/pipeline/05_validate_clipboard_signal.py --data-root task-mining-data/AI_Engineer/dataset_a
 """
 
 import argparse

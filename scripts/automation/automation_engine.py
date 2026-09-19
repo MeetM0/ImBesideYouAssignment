@@ -16,13 +16,18 @@ first):
 
     python3 scripts/automation_engine.py --process payroll-items
     python3 scripts/automation_engine.py --process all
+    python3 scripts/automation_engine.py --process all --browser msedge
 """
 
 import argparse
 import csv
+import os
+import subprocess
+import sys
 from datetime import datetime
 from pathlib import Path
 
+import pandas as pd
 from playwright.sync_api import sync_playwright
 
 BASE_URL = "http://127.0.0.1:5000"
@@ -54,6 +59,27 @@ PROCESSES = {
 }
 
 
+def open_browser(p, channel=None):
+    # use a browser that's already on the machine so nobody has to
+    # download bundled chromium just to run this
+    channels = [channel] if channel else ["msedge", "chrome"]
+    for ch in channels:
+        try:
+            return p.chromium.launch(channel=ch, headless=False)  # headed so you can actually watch it work
+        except Exception:
+            continue
+
+    # last resort: bundled chromium, but only if it's actually installed
+    try:
+        return p.chromium.launch(headless=False)
+    except Exception:
+        print("\nNo usable browser found -- tried Microsoft Edge, Chrome, and bundled Chromium.")
+        print("Install the bundled browser with:\n")
+        print("    playwright install chromium\n")
+        print("then run this script again & restart the server.")
+        sys.exit(1)
+
+
 def write_note(log_path, note_text):
     with open(log_path, "a", encoding="utf-8") as f:
         f.write(note_text + "\n")
@@ -65,6 +91,7 @@ def run_process(page, route, config, log_dir):
     page.wait_for_selector("#items-table")
 
     processed = []
+    seen = set()  # item ids we've already clicked, so a stuck row can't loop forever
 
     # keep clicking process buttons until none are left -- the page
     # re-renders after each one, so we just loop rather than collecting
@@ -76,6 +103,14 @@ def run_process(page, route, config, log_dir):
 
         button = buttons[0]
         item_id = button.get_attribute("data-item-id")
+
+        # if the same id is still there after we clicked it, something's
+        # wrong with the page -- stop instead of writing duplicate notes
+        if item_id in seen:
+            print(f"  {item_id} didn't clear after click, stopping this page")
+            break
+        seen.add(item_id)
+
         row = page.query_selector(f'tr[data-item-id="{item_id}"]')
         cells = row.query_selector_all("td")
         row_data = {
@@ -106,31 +141,74 @@ def run_process(page, route, config, log_dir):
     return processed
 
 
+def build_and_open_summary(all_processed, log_dir):
+    """
+    Turn the run into something a human actually wants to look at: a
+    summary sheet (counts per process) and a needs-review sheet (just the
+    調整-flagged items), then open it right away rather than leaving it
+    buried in a log folder.
+    """
+    df = pd.DataFrame(all_processed)
+    if df.empty:
+        print("nothing processed -- skipping summary report")
+        return
+
+    summary = df.groupby("process").agg(
+        items_processed=("id", "count"),
+        needs_review=("flag", lambda x: (x == "調整").sum()),
+    ).reset_index()
+    summary["run_time"] = datetime.now().isoformat(timespec="seconds")
+
+    needs_review = df[df["flag"] == "調整"].copy()
+
+    report_path = Path(log_dir) / "automation_summary.xlsx"
+    with pd.ExcelWriter(report_path, engine="openpyxl") as writer:
+        summary.to_excel(writer, sheet_name="Summary", index=False)
+        needs_review.to_excel(writer, sheet_name="Needs Review", index=False)
+        df.to_excel(writer, sheet_name="All Processed", index=False)
+
+    print(f"\nwrote summary report to {report_path}")
+
+    # open it automatically -- os.startfile on windows (handles paths with
+    # spaces properly), `open` on mac, xdg-open everywhere else
+    try:
+        if sys.platform == "darwin":
+            subprocess.run(["open", str(report_path)])
+        elif sys.platform.startswith("win"):
+            os.startfile(str(report_path))
+        else:
+            subprocess.run(["xdg-open", str(report_path)])
+    except Exception as e:
+        print(f"(couldn't auto-open the report: {e} -- open it manually from {report_path})")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--process", required=True,
-                         help="one of: " + ", ".join(PROCESSES.keys()) + ", or 'all'")
+                        help="one of: " + ", ".join(PROCESSES.keys()) + ", or 'all'")
     parser.add_argument("--log-dir", default="docs/automation_logs")
+    parser.add_argument("--browser", default=None,
+                        help="msedge or chrome (default: try both, then bundled chromium)")
     args = parser.parse_args()
 
     Path(args.log_dir).mkdir(parents=True, exist_ok=True)
 
-    routes = list(PROCESSES.keys()) if args.process == "all" else [args.process]
-    for route in routes:
-        if route not in PROCESSES:
+    requested = list(PROCESSES.keys()) if args.process == "all" else [args.process]
+    routes = []
+    for route in requested:
+        if route in PROCESSES:
+            routes.append(route)
+        else:
             print(f"unknown process '{route}', skipping")
-            continue
 
     summary_path = Path(args.log_dir) / "run_summary.csv"
     all_processed = []
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)  # headed so you can actually watch it work
+        browser = open_browser(p, args.browser)
         page = browser.new_page()
 
         for route in routes:
-            if route not in PROCESSES:
-                continue
             processed = run_process(page, route, PROCESSES[route], args.log_dir)
             for row in processed:
                 row["process"] = route
@@ -142,11 +220,13 @@ def main():
     if all_processed:
         file_exists = summary_path.exists()
         with open(summary_path, "a", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=["process", "id", "employee_id", "name", "change_type", "amount", "flag", "processed_at"])
+            writer = csv.DictWriter(f, fieldnames=["process", "id", "employee_id", "name",
+                                                   "change_type", "amount", "flag", "processed_at"])
             if not file_exists:
                 writer.writeheader()
             writer.writerows(all_processed)
         print(f"\nwrote run summary to {summary_path} ({len(all_processed)} items processed)")
+        build_and_open_summary(all_processed, args.log_dir)
     else:
         print("\nnothing was processed")
 

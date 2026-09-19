@@ -16,7 +16,7 @@ data -- it's a judgment call per process based on what apps/systems are
 involved, entered manually below after eyeballing the process table.
 
 Usage:
-    python3 scripts/09_rank_automation_candidates.py --table docs/process_table.csv
+    python3 scripts/pipeline/09_rank_automation_candidates.py --table docs/analysis/process_table.csv
 """
 
 import argparse
@@ -49,7 +49,7 @@ DEFAULT_DIFFICULTY = 3
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--table", required=True)
-    parser.add_argument("--out", default="docs/automation_ranking.csv")
+    parser.add_argument("--out", default="docs/analysis/automation_ranking.csv")
     args = parser.parse_args()
 
     df = pd.read_csv(args.table)

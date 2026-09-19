@@ -5,7 +5,7 @@ active_browser_tab.url across the whole dataset to see the full real list
 of ports in use, so we know if we're missing an app entirely.
 
 Usage:
-    python3 scripts/check_all_ports.py --data-root task-mining-data/AI_Engineer/dataset_b
+    python3 scripts/checks/check_all_ports.py --data-root task-mining-data/AI_Engineer/dataset_b
 """
 
 import argparse

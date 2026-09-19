@@ -7,7 +7,7 @@ diversity, OCR (extracted_text) coverage, and how often L3/browser-extension
 data is actually available.
 
 Usage:
-    python3 scripts/01_explore_dataset_a.py --data-root task-mining-data/AI_Engineer/dataset_a
+    python3 scripts/pipeline/01_explore_dataset_a.py --data-root task-mining-data/AI_Engineer/dataset_a
 """
 
 import argparse
@@ -113,7 +113,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-root", type=str, required=True,
                          help="Path to dataset_a folder (containing ses_* directories)")
-    parser.add_argument("--out", type=str, default="docs/day1_dataset_a_stats.json",
+    parser.add_argument("--out", type=str, default="docs/analysis/day1_dataset_a_stats.json",
                          help="Where to write the full per-session JSON results")
     args = parser.parse_args()
 

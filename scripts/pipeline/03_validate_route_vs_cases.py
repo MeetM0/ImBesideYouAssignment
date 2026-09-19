@@ -9,7 +9,7 @@ executions, we need a finer within-route splitting step (e.g. based on case-ID
 text changes, paste bursts, etc.) on top of the route-level boundaries.
 
 Usage:
-    python3 scripts/03_validate_route_vs_cases.py --data-root task-mining-data/AI_Engineer/dataset_a
+    python3 scripts/pipeline/03_validate_route_vs_cases.py --data-root task-mining-data/AI_Engineer/dataset_a
 """
 
 import argparse
