@@ -59,9 +59,9 @@ Confirmed final segments.jsonl covers all 15 Dataset B sessions.
 - Step 3: automation prototype
 - Written activity-abstraction spec (still hasn't been written down formally,
   though the approach is fully implemented and validated in code)
-AI usage note
-Used Claude for: Manual threshold tuning was moving the wrong direction
-before wasting more time on it by hand.
+- AI usage note
+    Used Claude for: Manual threshold tuning was moving the wrong direction
+    before wasting more time on it by hand.
 
 
 ## Day 3 (16/09/26)
@@ -96,10 +96,26 @@ Built Step 2: process mining analysis and automation candidate ranking.
 * Completed a full run across all 5 processes. Re-running it found no new items, confirming idempotent behavior.
 * Verified the real payroll workflow: row → note → comment → confirm.
 * Updated the mock portal and automation engine to match the verified flow.
+* AI usage note
+    Used Claude for: Help review the OCR findings, identify the common note format, 
+    debug the run_summary.csv overwrite issue
 
 ## Still pending
 
-* Activity-abstraction spec
+* Restructuring the repository
 * Final report covering Step 2 findings, Step 3, time allocation, and risks
-* Retry/error handling yet.
+
+## Day 5–7 (18/09/26 – 19/09/26)
+
+* Finalization & Validation
+* Hardened the automation engine with Edge → Chrome → Playwright Chromium browser fallback and clean failure handling.
+* Added an Excel summary report with Summary, Needs Review, and All Processed sheets.
+* Measured the environment size at ~650 MB and documented the dependency footprint.
+* Restructured the repository by purpose: pipeline, checks, automation, analysis, and logs.
+* Revalidated all report numbers: 870 segments, 9,656s total time, and 462 segments / 4,826s for the five target processes.
+* Confirmed all 15 Dataset B sessions are covered and no dataset/venv files were committed.
+* Completed the final report with findings, ranking, implementation, risks, impact estimate, and future work.
+* AI usage note
+    Used Claude for: Help review the final validation results, identify documentation gaps, 
+    improve the final report and error-handling documentation.
 
