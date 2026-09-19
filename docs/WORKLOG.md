@@ -19,7 +19,7 @@ Validated segmentation signals against `gt.jsonl`:
 
 ## Day 2 (15/09/26)
 
-Built the v0 segmenter (scripts/06_segment_v0.py): (port, route) changes via
+Built the v0 segmenter (scripts/pipeline/06_segment_v0.py): (port, route) changes via
 browser_navigation events as the primary boundary, with a weighted secondary
 signal (clipboard activity, paste/copy shortcuts, idle gaps) for splitting
 multiple cases within one route-visit, since Day 1 found ~77% of route-visits
@@ -31,7 +31,7 @@ once - made things worse, not better (F1 dropped to 69.8%), which was a
 useful lesson: raising a threshold cut real and false boundaries roughly
 proportionally rather than cleanly separating them.
 
-Instead of more manual guessing, built a small grid search (scripts/07_tune
+Instead of more manual guessing, built a small grid search (scripts/pipeline/07_tune
 _segmenter.py) testing 6 configurations at once, including a clipboard-only
 baseline. Result: F1 stayed within a 1-point band (76.5-77.5%) across every
 config tested, including the simplest one. Conclusion: the ceiling here is
